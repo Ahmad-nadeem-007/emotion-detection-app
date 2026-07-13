@@ -1,0 +1,54 @@
+# ============================================================
+#  Emotion Detection AI — root .gitignore (backend + frontend)
+# ============================================================
+
+# ---------- Secrets / environment ----------
+.env
+.env.*
+!.env.example
+*.local
+
+# ---------- Python / FastAPI backend ----------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# ---------- Node / React frontend ----------
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Editors / IDE ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Misc ----------
+logs/
+*.tmp
+
+# NOTE: model file emotion-ai-backend/models/mini_xception.hdf5 (~850 KB)
+# is intentionally committed — the app needs it to run.

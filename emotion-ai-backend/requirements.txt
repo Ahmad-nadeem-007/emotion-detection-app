@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+websockets
+tensorflow
+opencv-python<5
+numpy
+pydantic-settings
+python-dotenv
+pillow
