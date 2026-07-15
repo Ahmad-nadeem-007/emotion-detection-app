@@ -1,12 +1,12 @@
 # Emotion Vision — Frontend
 
-Real-time facial emotion detection ka dashboard. **React 19 + Vite + TypeScript + Tailwind CSS v3**.
-Yeh app webcam se frames capture karke FastAPI backend ke WebSocket par bhejta hai aur live emotions
-(bounding boxes + percentage bars) dikhata hai.
+Dashboard for real-time facial emotion detection. **React 19 + Vite + TypeScript + Tailwind CSS v3**.
+The app captures webcam frames, sends them to the FastAPI backend over a WebSocket, and displays
+live emotions (bounding boxes + percentage bars).
 
-## Chalane ka tarika
+## Running the app
 
-### 1. Backend pehle start karein (`../emotion-ai-backend`)
+### 1. Start the backend first (`../emotion-ai-backend`)
 
 ```powershell
 cd ..\emotion-ai-backend
@@ -14,24 +14,24 @@ cd ..\emotion-ai-backend
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-### 2. Frontend (yeh folder)
+### 2. Frontend (this folder)
 
 ```powershell
-npm install      # sirf pehli baar
+npm install      # first time only
 npm run dev
 ```
 
-Browser me `http://localhost:5173` kholein aur **Start Detection** dabayein (camera permission allow karein).
+Open `http://localhost:5173` in your browser and click **Start Detection** (allow camera access when prompted).
 
 ## Configuration
 
-Backend ka WebSocket URL override karna ho to `.env` file banayein:
+To override the backend WebSocket URL, create a `.env` file:
 
 ```
 VITE_WS_URL=ws://127.0.0.1:8000/api/vision/ws/emotion
 ```
 
-Frame rate / JPEG quality `src/lib/config.ts` me adjust kar sakte hain.
+Frame rate and JPEG quality can be adjusted in `src/lib/config.ts`.
 
 ## Structure
 
@@ -41,7 +41,7 @@ src/
   hooks/useEmotionStream.ts   # webcam capture + WebSocket + backpressure
   components/
     CameraView.tsx            # live video + bounding-box overlay (canvas)
-    EmotionBars.tsx           # har emotion ka live % bar
+    EmotionBars.tsx           # live % bar for each emotion
     StatusPill.tsx            # connection status indicator
   lib/
     config.ts                 # WS URL, frame interval, JPEG quality

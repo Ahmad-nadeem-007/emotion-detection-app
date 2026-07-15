@@ -1,8 +1,8 @@
 # Emotion Vision — Real-Time AI Emotion Detection
 
-Full-stack real-time facial **emotion detection** app. Webcam se frames capture hote hain, ek
-**FastAPI** backend WebSocket par un frames ko analyze karta hai (mini-Xception model), aur
-**React** frontend live emotions — bounding boxes aur per-emotion percentage bars — dikhata hai.
+Full-stack real-time facial **emotion detection** app. Frames are captured from the webcam, a
+**FastAPI** backend analyzes them over a WebSocket (mini-Xception model), and a **React**
+frontend displays live emotions with bounding boxes and per-emotion percentage bars.
 
 ```
 Emotion/
@@ -20,7 +20,7 @@ Emotion/
 
 ## Quick Start
 
-> Do terminals chahiye — pehle backend, phir frontend.
+> Two terminals are required: start the backend first, then the frontend.
 
 ### 1. Backend
 
@@ -29,7 +29,7 @@ cd emotion-ai-backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env          # pehli baar
+copy .env.example .env          # first time only
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
@@ -39,11 +39,11 @@ API check: http://127.0.0.1:8000  •  Docs: http://127.0.0.1:8000/docs
 
 ```powershell
 cd emotion-frontend
-npm install                     # sirf pehli baar
+npm install                     # first time only
 npm run dev
 ```
 
-Browser me http://localhost:5173 kholein aur **Start Detection** dabayein (camera permission allow karein).
+Open http://localhost:5173 in your browser and click **Start Detection** (allow camera access when prompted).
 
 ## API (reference)
 

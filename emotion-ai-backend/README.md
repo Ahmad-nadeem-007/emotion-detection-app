@@ -1,7 +1,7 @@
 # Emotion Vision — Backend
 
-Real-Time AI Emotion Detection API. **FastAPI + WebSockets + TensorFlow**. Webcam frames (base64 JPEG)
-WebSocket par receive karke face detect karta hai aur emotion scores wapas bhejta hai.
+Real-Time AI Emotion Detection API. **FastAPI + WebSockets + TensorFlow**. Receives webcam frames
+(base64 JPEG) over a WebSocket, detects faces, and returns emotion scores.
 
 ## Setup
 
@@ -9,7 +9,7 @@ WebSocket par receive karke face detect karta hai aur emotion scores wapas bhejt
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env       # pehli baar
+copy .env.example .env       # first time only
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
@@ -18,7 +18,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 ## Environment
 
-`.env` (git-ignored — `.env.example` se copy karein):
+`.env` (git-ignored, copy it from `.env.example`):
 
 | Key   | Default       | Description                |
 |-------|---------------|----------------------------|
@@ -30,7 +30,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 app/
   main.py                 # FastAPI app + CORS + router mount
-  config.py               # pydantic-settings (.env se load)
+  config.py               # pydantic-settings (loaded from .env)
   routers/emotion.py      # WebSocket + REST endpoints
   services/emotion_service.py  # model load + face detect + prediction
 models/
@@ -40,5 +40,5 @@ models/
 ## API
 
 WebSocket: `ws://127.0.0.1:8000/api/vision/ws/emotion`
-- **Send:** base64 JPEG data-URL string (ek webcam frame)
+- **Send:** base64 JPEG data-URL string (a single webcam frame)
 - **Receive:** `{ faces_detected, predictions: [{ bbox, main_emotion, all_scores }] }`
